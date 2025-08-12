@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYMGOPLAN - FRIDAY: Shoulders & Traps</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Same styling as Wednesday page */
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+        body{background:linear-gradient(135deg,#0d271a,#1a3a29);color:#f0f0f0;min-height:100vh;padding:20px}
+        .container{max-width:900px;margin:0 auto;background-color:rgba(255,255,255,0.05);border-radius:15px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.4);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1)}
+        header{background:linear-gradient(90deg,#38a169,#48bb78);padding:25px 30px;text-align:center;position:relative;overflow:hidden}
+        .logo{font-size:2.8rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,0.3)}
+        .day{font-size:1.6rem;font-weight:600;color:#fff;opacity:.95}
+        .header-decoration{position:absolute;top:-30px;right:-30px;width:150px;height:150px;background:rgba(255,255,255,0.15);border-radius:50%;z-index:0}
+        .header-decoration:nth-child(2){top:-50px;right:30px;width:100px;height:100px}
+        .section{padding:25px;border-bottom:1px solid rgba(255,255,255,0.1)}
+        .section:last-child{border-bottom:none}
+        .section-title{font-size:1.8rem;margin-bottom:20px;color:#48bb78;display:flex;align-items:center;gap:10px}
+        .section-title i{font-size:1.4rem}
+        .exercise-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:1px;background-color:rgba(255,255,255,0.1);border-radius:8px;overflow:hidden;margin-bottom:25px}
+        .grid-header{background:linear-gradient(90deg,#4a6572,#344955);padding:15px 10px;font-weight:600;text-align:center;font-size:1.1rem}
+        .grid-item{padding:15px 10px;text-align:center;background-color:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center}
+        .exercise-name{text-align:left;justify-content:flex-start;font-weight:500;padding-left:15px}
+        .highlight{background-color:rgba(72,187,120,0.1);font-weight:600;color:#48bb78}
+        .stretch-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background-color:rgba(255,255,255,0.1);border-radius:8px;overflow:hidden}
+        .time-indicator{display:inline-block;padding:3px 8px;background-color:rgba(107,185,240,0.2);border-radius:4px;font-size:.85rem;color:#6bb9f0}
+        footer{text-align:center;padding:20px;font-size:.9rem;color:rgba(255,255,255,0.6);border-top:1px solid rgba(255,255,255,0.1)}
+        @media(max-width:768px){.exercise-grid{grid-template-columns:1fr}.grid-header,.grid-item{grid-column:1}.grid-header:first-child,.exercise-name{text-align:center}.stretch-grid{grid-template-columns:1fr}.section-title{font-size:1.5rem}}
+        .progress-container{height:8px;background-color:rgba(255,255,255,0.1);border-radius:4px;margin:30px 0 15px;overflow:hidden}
+        .progress-bar{height:100%;width:55%;background:linear-gradient(90deg,#38a169,#48bb78);border-radius:4px}
+        .progress-text{text-align:right;font-size:.9rem;color:rgba(255,255,255,0.7)}
+        .exercise-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;font-size:.75rem;font-weight:600;vertical-align:middle}
+        .compound-tag{background-color:rgba(56,161,105,0.2);color:#38a169}
+        .isolation-tag{background-color:rgba(245,158,106,0.2);color:#f59e6a}
+        .info-box{background:rgba(255,255,255,0.05);border-radius:10px;padding:15px;margin:20px 0;border-left:4px solid #38a169}
+        .info-title{font-weight:600;color:#48bb78;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+        .day-navigation{display:flex;justify-content:center;gap:15px;margin:20px 0 30px}
+        .day-button{padding:10px 25px;border-radius:30px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;font-weight:600;cursor:pointer;transition:all 0.3s ease}
+        .day-button:hover{background:rgba(72,187,120,0.3);transform:translateY(-2px)}
+        .day-button.active{background:linear-gradient(90deg,#38a169,#48bb78);box-shadow:0 4px 15px rgba(72,187,120,0.4)}
+        .exercise-group{margin-bottom:30px}
+        .group-title{font-size:1.3rem;color:#48bb78;margin-bottom:15px;padding-left:10px;border-left:4px solid #38a169}
+        .muscle-diagram{display:flex;justify-content:space-around;margin:25px 0;flex-wrap:wrap}
+        .muscle-group{text-align:center;width:120px}
+        .muscle-icon{width:70px;height:70px;background:rgba(72,187,120,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:1.8rem}
+        .muscle-label{font-size:.85rem;font-weight:500}
+    </style>
+</head>
+<body>
+    <div class="day-navigation">
+        <button class="day-button">MON</button>
+        <button class="day-button">TUE</button>
+        <button class="day-button">WED</button>
+        <button class="day-button">THU</button>
+        <button class="day-button active">FRI</button>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="header-decoration"></div>
+            <div class="header-decoration"></div>
+            <div class="logo">GYMGOPLAN</div>
+            <div class="day">FRIDAY - Shoulders & Traps</div>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+        <div class="progress-text">Workout Progress: 55%</div>
+        
+        <div class="info-box">
+            <div class="info-title">
+                <i class="fas fa-info-circle"></i>
+                Today's Focus
+            </div>
+            <p>Build strong, rounded shoulders and thick traps with a combination of compound pressing movements and targeted isolation work. Keep form strict to avoid injury.</p>
+        </div>
+        
+        <div class="muscle-diagram">
+            <div class="muscle-group">
+                <div class="muscle-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="muscle-label">Shoulders</div>
+            </div>
+            <div class="muscle-group">
+                <div class="muscle-icon">
+                    <i class="fas fa-chevron-up"></i>
+                </div>
+                <div class="muscle-label">Traps</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-fire"></i> Warm-Up
+            </h2>
+            
+            <div class="exercise-grid">
+                <div class="grid-header">Exercise</div>
+                <div class="grid-header">Sets</div>
+                <div class="grid-header">Reps</div>
+                <div class="grid-header">Rest</div>
+                
+                <div class="grid-item exercise-name">5 min light cardio</div>
+                <div class="grid-item">-</div>
+                <div class="grid-item">-</div>
+                <div class="grid-item">-</div>
+                
+                <div class="grid-item exercise-name">Arm swings, band pull-aparts</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">12</div>
+                <div class="grid-item highlight">60s</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-dumbbell"></i> Main Workout
+            </h2>
+            
+            <div class="exercise-grid">
+                <div class="grid-header">Exercise</div>
+                <div class="grid-header">Sets</div>
+                <div class="grid-header">Reps</div>
+                <div class="grid-header">Rest</div>
+                
+                <div class="grid-item exercise-name">Overhead Barbell Press (Military Press) 
+                    <span class="exercise-tag compound-tag">COMPOUND</span>
+                </div>
+                <div class="grid-item">4</div>
+                <div class="grid-item">8-10</div>
+                <div class="grid-item highlight">120s</div>
+                
+                <div class="grid-item exercise-name">Arnold Press 
+                    <span class="exercise-tag compound-tag">COMPOUND</span>
+                </div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">10-12</div>
+                <div class="grid-item highlight">90s</div>
+                
+                <div class="grid-item exercise-name">Lateral Raise 
+                    <span class="exercise-tag isolation-tag">ISOLATION</span>
+                </div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">12-15</div>
+                <div class="grid-item highlight">60s</div>
+                
+                <div class="grid-item exercise-name">Front Raise 
+                    <span class="exercise-tag isolation-tag">ISOLATION</span>
+                </div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">12-15</div>
+                <div class="grid-item highlight">60s</div>
+                
+                <div class="grid-item exercise-name">Upright Row 
+                    <span class="exercise-tag compound-tag">COMPOUND</span>
+                </div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">10-12</div>
+                <div class="grid-item highlight">90s</div>
+                
+                <div class="grid-item exercise-name">Dumbbell Shrugs 
+                    <span class="exercise-tag isolation-tag">ISOLATION</span>
+                </div>
+                <div class="grid-item">4</div>
+                <div class="grid-item">12-15</div>
+                <div class="grid-item highlight">60s</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-wind"></i> Cool-Down
+            </h2>
+            
+            <div class="stretch-grid">
+                <div class="grid-header">Stretch</div>
+                <div class="grid-header">Time</div>
+                
+                <div class="grid-item exercise-name">Shoulder stretch</div>
+                <div class="grid-item"><span class="time-indicator">30-45s each side</span></div>
+                
+                <div class="grid-item exercise-name">Upper trap stretch</div>
+                <div class="grid-item"><span class="time-indicator">30-45s each side</span></div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>GYMGOPLAN Workout Program • Broad Shoulders, Powerful Traps</p>
+            <p>Keep form strict and avoid jerking motions to protect joints</p>
+        </footer>
+    </div>
+    
+    <script>
+        document.querySelectorAll('.day-button').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.day-button').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                if(this.textContent === 'FRI'){
+                    document.querySelector('.day').textContent = 'FRIDAY - Shoulders & Traps';
+                    document.querySelector('title').textContent = 'GYMGOPLAN - FRIDAY: Shoulders & Traps';
+                }
+            });
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBar = document.querySelector('.progress-bar');
+            progressBar.style.width = '0%';
+            setTimeout(() => {
+                progressBar.style.transition = 'width 1.5s ease-in-out';
+                progressBar.style.width = '55%';
+            }, 300);
+        });
+    </script>
+</body>
+</html>

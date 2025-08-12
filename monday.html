@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYMGOPLAN - MONDAY: Back & Biceps</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a3a, #0d1b2a);
+            color: #f0f0f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        header {
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .day {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #fff;
+            opacity: 0.95;
+        }
+        
+        .header-decoration {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .header-decoration:nth-child(2) {
+            top: -50px;
+            right: 30px;
+            width: 100px;
+            height: 100px;
+        }
+        
+        .section {
+            padding: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ff8e53;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            font-size: 1.4rem;
+        }
+        
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 1px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+        
+        .grid-header {
+            background: linear-gradient(90deg, #4a6572, #344955);
+            padding: 15px 10px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .grid-item {
+            padding: 15px 10px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .exercise-name {
+            text-align: left;
+            justify-content: flex-start;
+            font-weight: 500;
+        }
+        
+        .highlight {
+            background-color: rgba(255, 142, 83, 0.1);
+            font-weight: 600;
+            color: #ff8e53;
+        }
+        
+        .stretch-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .time-indicator {
+            display: inline-block;
+            padding: 3px 8px;
+            background-color: rgba(107, 185, 240, 0.2);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #6bb9f0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid-header, .grid-item {
+                grid-column: 1;
+            }
+            
+            .grid-header:first-child, .exercise-name {
+                text-align: center;
+            }
+            
+            .stretch-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        .progress-container {
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin: 30px 0 15px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 65%;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+            border-radius: 4px;
+        }
+        
+        .progress-text {
+            text-align: right;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-decoration"></div>
+            <div class="header-decoration"></div>
+            <div class="logo">GYMGOPLAN</div>
+            <div class="day">MONDAY - Back & Biceps</div>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+        <div class="progress-text">Workout Progress: 65%</div>
+        
+        <div class="section">
+            <h2 class="section-title">
+                <i>🔥</i> Warm-Up
+            </h2>
+            
+            <div class="exercise-grid">
+                <div class="grid-header">Exercise</div>
+                <div class="grid-header">Sets</div>
+                <div class="grid-header">Reps</div>
+                <div class="grid-header">Rest</div>
+                
+                <div class="grid-item exercise-name">Arm circles, band pull-aparts</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">10-12</div>
+                <div class="grid-item highlight">90-150s</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">
+                <i>💪</i> Main Workout
+            </h2>
+            
+            <div class="exercise-grid">
+                <div class="grid-header">Exercise</div>
+                <div class="grid-header">Sets</div>
+                <div class="grid-header">Reps</div>
+                <div class="grid-header">Rest</div>
+                
+                <div class="grid-item exercise-name">Pull-Ups / Assisted Pull-Ups</div>
+                <div class="grid-item">4</div>
+                <div class="grid-item">6-10</div>
+                <div class="grid-item highlight">90-150s</div>
+                
+                <div class="grid-item exercise-name">Barbell Bent-Over Rows</div>
+                <div class="grid-item">4</div>
+                <div class="grid-item">8-10</div>
+                <div class="grid-item highlight">90-150s</div>
+                
+                <div class="grid-item exercise-name">Barbell Bent-Over Rows (Variation)</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">10-12</div>
+                <div class="grid-item highlight">90-150s</div>
+                
+                <div class="grid-item exercise-name">Lat Pulldown</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">10-12</div>
+                <div class="grid-item highlight">90-150s</div>
+                
+                <div class="grid-item exercise-name">Barbell Bicep Curl</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">10-12</div>
+                <div class="grid-item highlight">90-150s</div>
+                
+                <div class="grid-item exercise-name">Incline Dumbbell Curl</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">10-12</div>
+                <div class="grid-item highlight">90-150s</div>
+                
+                <div class="grid-item exercise-name">Hammer Curl</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">12-15</div>
+                <div class="grid-item highlight">90-150s</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">
+                <i>🧘</i> Main Workout (Stretching)
+            </h2>
+            
+            <div class="stretch-grid">
+                <div class="grid-header">Stretch</div>
+                <div class="grid-header">Time</div>
+                
+                <div class="grid-item exercise-name">Standing lat stretch</div>
+                <div class="grid-item"><span class="time-indicator">90-150s</span></div>
+                
+                <div class="grid-item exercise-name">Cross-body arm stretch</div>
+                <div class="grid-item"><span class="time-indicator">90-150s</span></div>
+                
+                <div class="grid-item exercise-name">Wrist flexor/extensor stretch</div>
+                <div class="grid-item"><span class="time-indicator">90-150s</span></div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>GYMGOPLAN Workout Program • Stay Consistent, Get Stronger</p>
+            <p>Rest periods are important for muscle recovery and growth</p>
+        </footer>
+    </div>
+</body>
+</html>
